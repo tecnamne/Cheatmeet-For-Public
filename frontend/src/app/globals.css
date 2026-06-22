@@ -1,0 +1,677 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0e0e11;
+  --color-brand-card: #18181b;
+  --color-brand-input: #141416;
+  --color-brand-primary: #fa3600;
+  --color-brand-secondary: #e8e8ea;
+  --color-brand-bg-rgb: 14 14 17;
+  --color-brand-card-rgb: 24 24 27;
+  --color-brand-input-rgb: 20 20 22;
+  --color-brand-primary-rgb: 250 54 0;
+  --color-brand-secondary-rgb: 232 232 234;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+  --color-signal-warning: #fb923c;
+  --color-signal-success: #4ade80;
+  --color-signal-error: #f87171;
+  --color-border-muted: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.15);
+  --color-border-stronger: rgba(148, 163, 184, 0.3);
+  --color-border-default: rgba(71, 85, 105, 0.6);
+  --color-surface-glass: rgba(30, 30, 35, 0.5);
+  --color-surface-ghost: rgba(255, 255, 255, 0.05);
+  --color-surface-ghost-strong: rgba(255, 255, 255, 0.1);
+  --color-surface-success: rgba(34, 197, 94, 0.1);
+  --color-surface-error: rgba(239, 68, 68, 0.15);
+  --color-surface-warning: rgba(234, 179, 8, 0.15);
+  --color-surface-info: rgba(37, 99, 235, 0.08);
+  --color-border-success: rgba(34, 197, 94, 0.3);
+  --color-border-error: rgba(239, 68, 68, 0.3);
+  --color-border-warning: rgba(234, 179, 8, 0.3);
+  --color-text-error: rgb(252, 165, 165);
+  --color-text-error-hover: rgb(254, 202, 202);
+  --color-text-warning: rgb(253, 224, 71);
+  --color-text-secondary: #e8e8ea;
+  --color-text-info: #60a5fa;
+  --color-overlay-strong: rgba(14, 14, 17, 0.8);
+  --color-primary-90: rgba(250, 54, 0, 0.9);
+  --color-primary-80: rgba(250, 54, 0, 0.8);
+  --color-primary-25: rgba(250, 54, 0, 0.25);
+  --color-primary-15: rgba(250, 54, 0, 0.15);
+  --color-primary-08: rgba(250, 54, 0, 0.08);
+  --color-primary-05: rgba(250, 54, 0, 0.05);
+  --color-muted-text-60: rgba(148, 163, 184, 0.6);
+  --color-muted-bg-10: rgba(148, 163, 184, 0.1);
+  --color-muted-bg-15: rgba(148, 163, 184, 0.15);
+  --color-muted-bg-40: rgba(148, 163, 184, 0.4);
+  --color-slate-70: rgba(71, 85, 105, 0.7);
+  --color-slate-90: rgba(71, 85, 105, 0.9);
+  --color-slate-50: rgba(71, 85, 105, 0.5);
+  --color-slate-30: rgba(71, 85, 105, 0.3);
+  --color-slate-15: rgba(71, 85, 105, 0.15);
+  --color-success-green: #10b981;
+  --color-success-green-80: rgba(16, 185, 129, 0.8);
+  --color-yellow-pulse: #fbbf24;
+  --color-yellow-border: rgba(202, 138, 4, 0.5);
+  --color-yellow-bg: rgba(113, 63, 18, 0.2);
+  --color-yellow-bg-hover: rgba(113, 63, 18, 0.3);
+  --color-yellow-border-hover: rgba(202, 138, 4, 0.7);
+  --color-purple-glow: #9333ea;
+  --color-purple-surface: rgba(147, 51, 234, 0.15);
+  --color-purple-surface-10: rgba(147, 51, 234, 0.1);
+  --color-blue-surface: rgba(37, 99, 235, 0.15);
+  --color-black-50: rgba(0, 0, 0, 0.5);
+  --color-black-30: rgba(0, 0, 0, 0.3);
+  --color-black-20: rgba(0, 0, 0, 0.2);
+  --color-slate-80: rgba(71, 85, 105, 0.8);
+  --color-slate-gray-90: rgba(100, 116, 139, 0.9);
+  --color-slate-25: rgba(71, 85, 105, 0.25);
+  --color-muted-bg-20: rgba(148, 163, 184, 0.2);
+  --color-muted-bg-50: rgba(148, 163, 184, 0.5);
+  --color-muted-bg-80: rgba(148, 163, 184, 0.8);
+  --color-muted-border-30: rgba(148, 163, 184, 0.3);
+  --color-muted-border-40: rgba(148, 163, 184, 0.4);
+  --color-muted-border-60: rgba(148, 163, 184, 0.6);
+  --color-muted-border-30: rgba(148, 163, 184, 0.3);
+  --color-glow-light: rgba(255, 255, 255, 0.06);
+  --color-shadow-primary-soft: rgba(250, 54, 0, 0.15);
+}
+
+:root {
+  --background: #0e0e11;
+  --foreground: #ffffff;
+  --brand-bg: #0e0e11;
+  --brand-card: #18181b;
+  --brand-input: #14141a;
+  --brand-primary: #fa3600;
+  --brand-text-secondary: #a1a1aa;
+  --font-sans: var(--font-inter);
+  --color-brand-bg-rgb: 14 14 17;
+  --color-brand-card-rgb: 24 24 27;
+  --color-brand-input-rgb: 20 20 22;
+  --color-brand-primary-rgb: 250 54 0;
+  --color-brand-secondary-rgb: 232 232 234;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+  --color-signal-warning: #fb923c;
+  --color-signal-success: #4ade80;
+  --color-signal-error: #f87171;
+  --color-border-muted: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.15);
+  --color-border-stronger: rgba(148, 163, 184, 0.3);
+  --color-surface-glass: rgba(30, 30, 35, 0.5);
+  --color-surface-ghost: rgba(255, 255, 255, 0.05);
+  --color-surface-ghost-strong: rgba(255, 255, 255, 0.1);
+  --color-surface-success: rgba(34, 197, 94, 0.1);
+  --color-border-success: rgba(34, 197, 94, 0.3);
+  --color-overlay-strong: rgba(14, 14, 17, 0.8);
+  --color-primary-90: rgba(250, 54, 0, 0.9);
+  --color-glow-light: rgba(255, 255, 255, 0.06);
+  --color-shadow-primary-soft: rgba(250, 54, 0, 0.15);
+}
+
+html {
+  font-family:
+    var(--font-inter),
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+body {
+  background: var(--brand-bg);
+  color: var(--foreground);
+  font-family:
+    var(--font-inter),
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* Курсор-указатель для всех кнопок и кликабельных элементов */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+[role="button"],
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+/* Также для ссылок, если они стилизованы как кнопки */
+a[class*="bg-"],
+a[class*="button"],
+a[class*="btn"] {
+  cursor: pointer !important;
+}
+
+/* MUI Select стрелки - светлый цвет для всех селектов */
+.MuiSelect-icon {
+  color: rgba(148, 163, 184, 0.8) !important;
+}
+
+/* MUI disabled элементы - белый цвет вместо черного по умолчанию */
+.Mui-disabled .MuiSvgIcon-root {
+  color: white !important;
+}
+
+.Mui-disabled.MuiIconButton-root {
+  color: white !important;
+}
+
+.MuiInputBase-input.Mui-disabled {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+}
+
+.MuiInputBase-input.Mui-disabled::placeholder {
+  color: white !important;
+  opacity: 0.7 !important;
+}
+
+/* Анимации для интервью страницы */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Анимации для FloatingCoach */
+@keyframes slide-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shrink-width {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.slide-in-from-right-2 {
+  animation: slide-in-from-right 0.3s ease-out;
+}
+
+.animate-shrink {
+  animation: shrink-width linear;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Дополнительные стили для плавающей кнопки */
+.floating-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-button:hover {
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Дополнительные градиенты и эффекты для карточек */
+.bg-blue-25 {
+  background-color: rgb(239 246 255 / 0.5);
+}
+
+/* Пульсирующий эффект для соединительных линий */
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.2);
+  }
+}
+
+.animate-pulse-line {
+  animation: pulse-line 2s ease-in-out infinite;
+}
+
+/* Эффект появления номера без поворота */
+@keyframes number-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-number-appear {
+  animation: number-appear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Улучшенный эффект выделения карточки */
+@keyframes card-select {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+  }
+  100% {
+    transform: scale(1.01);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+  }
+}
+
+.animate-card-select {
+  animation: card-select 0.4s ease-out;
+}
+
+/* Дополнительные стили для markdown в контейнере ChatGPT */
+.chatgpt-markdown h1,
+.chatgpt-markdown h2,
+.chatgpt-markdown h3 {
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  line-height: 1.3;
+}
+
+.chatgpt-markdown h1:first-child,
+.chatgpt-markdown h2:first-child,
+.chatgpt-markdown h3:first-child {
+  margin-top: 0;
+}
+
+.chatgpt-markdown ul,
+.chatgpt-markdown ol {
+  padding-left: 1rem;
+}
+
+.chatgpt-markdown li {
+  margin-bottom: 0.25rem;
+}
+
+.chatgpt-markdown p {
+  margin-bottom: 0.75rem;
+}
+
+.chatgpt-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.chatgpt-markdown strong {
+  font-weight: 600;
+}
+
+.chatgpt-markdown code {
+  font-size: 0.875rem;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+}
+
+.chatgpt-markdown pre {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+}
+
+.chatgpt-markdown blockquote {
+  margin: 0.75rem 0;
+  padding-left: 0.75rem;
+  border-left-width: 4px;
+}
+
+/* Утилиты для обрезания текста */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Стили для слайдера в калькуляторе минут */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #06b6d4;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 2px solid #0891b2;
+}
+
+.slider::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #06b6d4;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 2px solid #0891b2;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: #0891b2;
+  transform: scale(1.1);
+}
+
+.slider::-moz-range-thumb:hover {
+  background: #0891b2;
+  transform: scale(1.1);
+}
+
+.slider:focus {
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb:focus {
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3);
+}
+
+.slider::-moz-range-thumb:focus {
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3);
+}
+
+/* Новый анимированный лоадер */
+.custom-loader {
+  width: 40px;
+  aspect-ratio: 1;
+  --c: linear-gradient(#06b6d4 0 0);
+  --r1: radial-gradient(farthest-side at bottom, #06b6d4 93%, #0000);
+  --r2: radial-gradient(farthest-side at top, #06b6d4 93%, #0000);
+  background:
+    var(--c), var(--r1), var(--r2), var(--c), var(--r1), var(--r2), var(--c),
+    var(--r1), var(--r2);
+  background-repeat: no-repeat;
+  animation: l2 1s infinite alternate;
+}
+@keyframes l2 {
+  0%,
+  25% {
+    background-size:
+      8px 0,
+      8px 4px,
+      8px 4px,
+      8px 0,
+      8px 4px,
+      8px 4px,
+      8px 0,
+      8px 4px,
+      8px 4px;
+    background-position:
+      0 50%,
+      0 calc(50% - 2px),
+      0 calc(50% + 2px),
+      50% 50%,
+      50% calc(50% - 2px),
+      50% calc(50% + 2px),
+      100% 50%,
+      100% calc(50% - 2px),
+      100% calc(50% + 2px);
+  }
+  50% {
+    background-size:
+      8px 100%,
+      8px 4px,
+      8px 4px,
+      8px 0,
+      8px 4px,
+      8px 4px,
+      8px 0,
+      8px 4px,
+      8px 4px;
+    background-position:
+      0 50%,
+      0 calc(0% - 2px),
+      0 calc(100% + 2px),
+      50% 50%,
+      50% calc(50% - 2px),
+      50% calc(50% + 2px),
+      100% 50%,
+      100% calc(50% - 2px),
+      100% calc(50% + 2px);
+  }
+  75% {
+    background-size:
+      8px 100%,
+      8px 4px,
+      8px 4px,
+      8px 100%,
+      8px 4px,
+      8px 4px,
+      8px 0,
+      8px 4px,
+      8px 4px;
+    background-position:
+      0 50%,
+      0 calc(0% - 2px),
+      0 calc(100% + 2px),
+      50% 50%,
+      50% calc(0% - 2px),
+      50% calc(100% + 2px),
+      100% 50%,
+      100% calc(50% - 2px),
+      100% calc(50% + 2px);
+  }
+  95%,
+  100% {
+    background-size:
+      8px 100%,
+      8px 4px,
+      8px 4px,
+      8px 100%,
+      8px 4px,
+      8px 4px,
+      8px 100%,
+      8px 4px,
+      8px 4px;
+    background-position:
+      0 50%,
+      0 calc(0% - 2px),
+      0 calc(100% + 2px),
+      50% 50%,
+      50% calc(0% - 2px),
+      50% calc(100% + 2px),
+      100% 50%,
+      100% calc(0% - 2px),
+      100% calc(100% + 2px);
+  }
+}
+
+/* Анимация прокрутки для секции компаний */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 60s linear infinite;
+  width: max-content;
+}
+
+/* Бесконечная бегущая строка на чистом CSS без лагов */
+.company-marquee-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.company-marquee-track {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.company-marquee-track li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 3rem;
+}
+
+.company-marquee-track-1 {
+  animation: marquee1 60s infinite linear;
+  animation-delay: -60s;
+}
+
+.company-marquee-track-2 {
+  animation: marquee2 60s infinite linear;
+  animation-delay: -30s;
+}
+
+@keyframes marquee1 {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee2 {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-200%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .company-marquee-track-2 {
+    display: none;
+  }
+}
+
+/* Анимации для сайдбара */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sidebar-enter {
+  /* НАЧИНАЕМ за экраном */
+  transform: translateX(100%);
+  animation: slideInFromRight 0.3s ease-out forwards;
+}
+
+.backdrop-enter {
+  /* НАЧИНАЕМ невидимыми */
+  opacity: 0;
+  animation: fadeIn 0.3s ease-out forwards;
+}

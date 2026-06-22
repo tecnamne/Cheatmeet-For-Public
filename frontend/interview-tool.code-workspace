@@ -1,0 +1,15 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true
+  },
+  "eslint.validate": ["typescript", "typescriptreact"],
+  "prettier.singleQuote": true,
+  "prettier.semi": false,
+  "folders": [
+    {
+      "path": "."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Аккаунт удален - AI Interview Copilot{% endblock %}
+
+{% block hero_title %}Нам жаль, что вы уходите{% endblock %}
+{% block hero_subtitle %}{% endblock %}
+
+{% block content %}
+<h2>Аккаунт удален 😢</h2>
+
+<p>Здравствуйте, {{ user_name }}!</p>
+
+<p>Мы получили запрос на удаление вашего аккаунта в AI Interview Copilot. Аккаунт был успешно удален из системы.</p>
+
+<div class="surface info">
+    <h3>Важная информация</h3>
+    <p>Вы можете восстановить свой аккаунт в любое время до:</p>
+    <div style="text-align: center; margin: 16px 0;">
+        <strong style="font-size: 18px; color: #7ab8ff;">{{ recovery_expires_at }}</strong>
+    </div>
+    <p>После этой даты аккаунт будет безвозвратно удален.</p>
+</div>
+
+<div style="text-align: center; margin: 28px 0 32px;">
+    <a href="{{ recovery_url }}" class="btn">Восстановить аккаунт</a>
+</div>
+
+<div class="surface note">
+    <h3>Если переход не открывается</h3>
+    <p>Скопируйте ссылку и вставьте её в адресную строку браузера.</p>
+    <div class="muted-box">{{ recovery_url }}</div>
+</div>
+
+<div class="surface">
+    <h3>Что происходит с вашими данными</h3>
+    <ul style="margin: 12px 0; padding-left: 20px; color: #9fb3d6;">
+        <li>Ваш профиль и личные данные временно скрыты</li>
+        <li>Все активные сессии завершены</li>
+        <li>История интервью сохранена для восстановления</li>
+        <li>Загруженные файлы сохранены</li>
+        <li>Через 6 месяцев все данные будут удалены безвозвратно</li>
+    </ul>
+</div>
+
+<p>Если удаление произошло по ошибке или у вас есть вопросы, немедленно свяжитесь с нашей службой поддержки.</p>
+
+<p>Спасибо за то, что были с нами. Мы будем рады видеть вас снова!</p>
+
+<p>С наилучшими пожеланиями,<br>
+Команда AI Interview Copilot</p>
+{% endblock %}

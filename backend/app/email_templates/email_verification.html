@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Подтверждение email · AI Interview Copilot{% endblock %}
+{% block hero_title %}Подтвердите электронную почту{% endblock %}
+{% block hero_subtitle %}<p class="hero-subtitle">Остался один шаг. После подтверждения мы откроем доступ ко всем инструментам подготовки и сможем защищать ваш аккаунт.</p>{% endblock %}
+
+{% block content %}
+<h2>{{ user_name }}, завершим регистрацию</h2>
+<p>Нажмите на кнопку — это подтверждает, что адрес принадлежит вам. Это важно для восстановления доступа и получения уведомлений о сессиях.</p>
+
+<div style="text-align: center; margin: 28px 0 32px;">
+    <a href="{{ verification_url }}" class="btn">Подтвердить email</a>
+</div>
+
+<div class="surface info">
+    <h3>Если кнопка не открывается</h3>
+    <p>Скопируйте ссылку и вставьте её в адресную строку браузера.</p>
+    <div class="muted-box">{{ verification_url }}</div>
+</div>
+
+<div class="surface note">
+    <strong>Срок действия ссылки — 24 часа.</strong><br>
+    Если письмо попало к вам случайно, просто проигнорируйте его или сообщите в поддержку: <a href="mailto:{{ support_email }}" style="color: #f2cf8c;">{{ support_email }}</a>.
+</div>
+
+<p>После подтверждения вы сможете настроить профиль, выбрать направление и запустить первую тренировку с ИИ-наставником.</p>
+{% endblock %}

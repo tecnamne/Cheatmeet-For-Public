@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Добро пожаловать в AI Interview Copilot{% endblock %}
+{% block hero_title %}Добро пожаловать в AI Interview Copilot{% endblock %}
+{% block hero_subtitle %}<p class="hero-subtitle">Мы создали цифрового наставника, который помогает готовиться к интервью в спокойном темпе и без лишнего стресса.</p>{% endblock %}
+
+{% block content %}
+<h2>{{ user_name }}, рады знакомству</h2>
+<p>Спасибо, что выбрали AI Interview Copilot. Мы собрали в одном месте инструменты для подготовки к собеседованиям: от анализа вакансий до тренировки с ИИ-ментором.</p>
+
+<div class="surface info">
+    <h3>Внутри платформы</h3>
+    <p>
+        • сценарии интервью под конкретные роли<br>
+        • диалог с ИИ-наставником и рекомендации по ответам<br>
+        • разбор ваших ответов и план следующей сессии<br>
+        • аналитика прогресса и напоминания о практиках
+    </p>
+</div>
+
+<p>Начните с личного кабинета: подключите профиль, выберите должность и запустите первую сессию.</p>
+
+<div style="text-align: center; margin-top: 24px;">
+    <a href="{{ app_url }}/dashboard" class="btn">Перейти в личный кабинет</a>
+</div>
+
+{% if delete_token %}
+<div class="surface note">
+    <strong>Получили письмо по ошибке?</strong><br>
+    Вы можете удалить аккаунт одним нажатием: <a href="{{ app_url }}/api/backend/auth/delete-account-from-email?token={{ delete_token }}" style="color: #f2cf8c;">отменить регистрацию</a>.
+</div>
+{% else %}
+<div class="surface note">
+    <strong>Если это письмо пришло не вам</strong><br>
+    Сообщите команде поддержки по адресу <a href="mailto:{{ support_email }}" style="color: #f2cf8c;">{{ support_email }}</a> — мы сразу разберёмся.
+</div>
+{% endif %}
+
+<p>Если появятся вопросы или идеи, напишите нам. Мы всегда на связи и поможем построить комфортный маршрут подготовки.</p>
+{% endblock %}

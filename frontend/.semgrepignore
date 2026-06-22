@@ -1,0 +1,31 @@
+# Игнорируем node_modules и другие зависимости
+node_modules/
+.next/
+dist/
+build/
+
+# Игнорируем файлы конфигурации
+*.config.js
+*.config.ts
+*.config.mjs
+tailwind.config.js
+next.config.ts
+
+# Игнорируем типы
+*.d.ts
+next-env.d.ts
+
+# Игнорируем логи и временные файлы
+*.log
+.DS_Store
+.env*
+
+# Игнорируем git и IDE файлы
+.git/
+.vscode/
+.idea/
+
+# Игнорируем сборку и кеш
+.vercel/
+.turbo/
+tsconfig.tsbuildinfo

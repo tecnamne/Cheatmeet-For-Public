@@ -1,0 +1,44 @@
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Database
+*.db
+*.sqlite3
+
+# Временные файлы разработки
+test_*.py
+*_test.py
+*_backup.py
+*_temp.py
+diagnose_*.py
+fix_*.py
+
+# Логи (содержимое, но не сами файлы)
+logs/*.log
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+chatgpt-backend/

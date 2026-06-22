@@ -1,0 +1,9 @@
+# Принудительно устанавливаем LF окончания строк для скриптов
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=crlf
+*.txt text eol=crlf
+
+# Бинарные файлы
+*.ovpn text eol=lf
+*.conf text eol=lf

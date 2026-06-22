@@ -1,0 +1,36 @@
+﻿# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+build/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs and local tooling
+logs/
+*.log
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets and deployment artifacts
+*.pem
+*.key
+*.p12
+*.pfx
+xray-config.json
+xray.service
+
+# Uploaded user data
+backend/app/user_data/
+

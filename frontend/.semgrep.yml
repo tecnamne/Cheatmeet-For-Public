@@ -1,0 +1,134 @@
+rules:
+  # Основные правила безопасности
+  - id: no-hardcoded-credentials
+    patterns:
+      - pattern: |
+          const $VAR = "sk-..."
+      - pattern: |
+          const $VAR = "API_KEY_PLACEHOLDER"
+      - pattern: |
+          password: "$VALUE"
+      - pattern: |
+          api_key: "$VALUE"
+    message: |
+      Обнаружены потенциально захардкоженные credentials. 
+      Используйте переменные окружения для секретов.
+    languages: [typescript, javascript]
+    severity: ERROR
+
+  # Проверка на небезопасные WebSocket соединения  
+  - id: secure-websocket-only
+    patterns:
+      - pattern: new WebSocket("ws://...")
+      - pattern: |
+          $WS = "ws://..."
+    message: |
+      Используйте только защищенные WebSocket соединения (wss://).
+      Незащищенные ws:// соединения могут быть перехвачены.
+    languages: [typescript, javascript]
+    severity: WARNING
+    
+  # Валидация CSRF токенов - исключаем API routes и системные вызовы
+  - id: csrf-token-validation
+    patterns:
+      - pattern: |
+          fetch($URL, { 
+            method: "POST",
+            ...
+          })
+      - pattern-not: |
+          secureFetch($URL, { 
+            method: "POST",
+            ...
+          })
+    message: |
+      POST запросы должны включать CSRF защиту.
+      Используйте secureFetch() вместо обычного fetch().
+    languages: [typescript, javascript]
+    severity: INFO
+    paths:
+      exclude:
+        - "**/src/app/api/**"  # API routes используют другую логику
+        - "**/src/lib/secureFetch.ts"  # Это сам secureFetch
+        - "**/src/lib/tokenHelper.ts"  # Системные токены
+        - "**/src/lib/apiInterceptor.ts"  # Перехватчик запросов
+    
+  # Проверка XSS уязвимостей
+  - id: potential-xss
+    patterns:
+      - pattern: |
+          dangerouslySetInnerHTML: { __html: $VALUE }
+    message: |
+      Потенциальная XSS уязвимость. Убедитесь что $VALUE санитизирован.
+    languages: [typescript, javascript]
+    severity: ERROR
+
+  # Проверка на console.log в продакшн коде
+  - id: no-console-logs
+    patterns:
+      - pattern: console.log(...)
+      - pattern: console.debug(...)
+    message: |
+      Избегайте console.log в продакшн коде. 
+      Используйте систему логирования или удалите в продакшн сборке.
+    languages: [typescript, javascript]
+    severity: INFO
+    paths:
+      exclude:
+        - "**/src/lib/loggers/*"
+        - "*.test.ts"
+        - "*.spec.ts"
+
+  # Проверка на небезопасное хранение токенов
+  - id: no-localstorage-tokens
+    patterns:
+      - pattern: localStorage.setItem("token", ...)
+      - pattern: localStorage.setItem("authToken", ...)
+      - pattern: localStorage.setItem("accessToken", ...)
+      - pattern: sessionStorage.setItem("token", ...)
+    message: |
+      Не храните токены в localStorage/sessionStorage!
+      Используйте HttpOnly cookies для безопасности.
+    languages: [typescript, javascript]
+    severity: ERROR
+
+  # Проверка на SQL инъекции в строках
+  - id: potential-sql-injection
+    patterns:
+      - pattern: |
+          "SELECT * FROM " + $VAR
+      - pattern: |
+          `SELECT * FROM ${$VAR}`
+      - pattern: |
+          "INSERT INTO " + $VAR
+    message: |
+      Потенциальная SQL инъекция. Используйте параметризованные запросы.
+    languages: [typescript, javascript]
+    severity: ERROR
+
+  # Проверка на использование eval()
+  - id: no-eval
+    patterns:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+    message: |
+      Использование eval() крайне небезопасно! Может привести к RCE.
+    languages: [typescript, javascript]
+    severity: ERROR
+
+  # Проверка на отсутствие валидации входных данных
+  - id: missing-input-validation
+    patterns:
+      - pattern: |
+          export async function POST(request: NextRequest) {
+            const body = await request.json()
+            ...
+          }
+    message: |
+      API endpoint должен валидировать входные данные.
+      Используйте Zod схемы для валидации.
+    languages: [typescript, javascript]
+    severity: WARNING
+    paths:
+      include:
+        - "**/src/app/api/**"
